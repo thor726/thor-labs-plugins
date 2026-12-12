@@ -143,7 +143,7 @@ def test_inert_when_core_still_ships_dingtalk(monkeypatch, caplog):
         register_mod.register(ctx)
     assert ctx.kwargs is None
     assert [r.getMessage() for r in caplog.records if "stays inactive" in r.getMessage()] == [
-        "dingtalk: this Hermes core still ships DingTalk built in; the plugin stays inactive until core drops it"]
+        "dingtalk: this Thor core still ships DingTalk built in; the plugin stays inactive until core drops it"]
 
 
 def test_core_ships_dingtalk_detects_the_bundled_package(tmp_path, monkeypatch):

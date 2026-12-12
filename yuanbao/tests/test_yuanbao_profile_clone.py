@@ -16,7 +16,7 @@ def test_clone_strips_every_yuanbao_key(tmp_path, env):
     profile_channels = pytest.importorskip("hermes_cli.profile_channels")
     index_cls = getattr(profile_channels, "ChannelKeyIndex", None)
     if index_cls is None:
-        pytest.skip("this Hermes core has no profile-clone channel index")
+        pytest.skip("this Thor core has no profile-clone channel index")
     source = tmp_path / "source"
     source.mkdir()
     (source / ".env").write_text(env)

@@ -1,7 +1,7 @@
 """Test bootstrap: import the plugin directory as the package ``wecom_plugin``.
 
-The Hermes plugin loader imports a directory plugin as a package (``hermes_plugins.<slug>``) so the
-relative imports in ``__init__.py`` resolve; tests mirror that under a stable alias. Hermes core
+The Thor plugin loader imports a directory plugin as a package (``hermes_plugins.<slug>``) so the
+relative imports in ``__init__.py`` resolve; tests mirror that under a stable alias. Thor core
 (``gateway``, ``agent``, ...) must be importable — run with a hermes-agent checkout on ``PYTHONPATH``.
 
 The adapters resolve ``Platform("wecom")`` / ``Platform("wecom_callback")``. Once core no longer ships
@@ -73,7 +73,7 @@ def pytest_collection_modifyitems(config, items):
     registry, so tests that pin the plugin's registry entries do not apply there."""
     if not importlib.import_module(f"{PACKAGE}.register").core_ships_wecom():
         return
-    skip = pytest.mark.skip(reason="this Hermes core still bundles WeCom; the plugin is inert")
+    skip = pytest.mark.skip(reason="this Thor core still bundles WeCom; the plugin is inert")
     for item in items:
         if item.get_closest_marker("plugin_registry"):
             item.add_marker(skip)

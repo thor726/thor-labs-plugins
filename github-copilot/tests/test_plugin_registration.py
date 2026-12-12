@@ -1,4 +1,4 @@
-"""The plugin as Hermes loads it: real provider discovery from a HERMES_HOME install, and the guard
+"""The plugin as Thor loads it: real provider discovery from a HERMES_HOME install, and the guard
 that keeps it inert on a core that still serves Copilot itself."""
 
 from __future__ import annotations

@@ -1,12 +1,12 @@
 # Workflow Record
 
-> **Labs plugin: works, but unsupported.** Nous Research built it and does not maintain it. See
+> **Labs plugin: works, but unsupported.** Thor Labs built it and does not maintain it. See
 > [what "labs" means](../README.md#what-labs-means).
 
-`hermes record` lets you show Hermes a browser workflow instead of describing it. It attaches to
+`hermes record` lets you show Thor a browser workflow instead of describing it. It attaches to
 your Chromium-family browser (Chrome, Chromium, Brave, Edge) over the DevTools protocol, watches
 what you do in the active tab, and saves the demonstration as a JSON recording. A bundled skill
-then tells `/learn` how to turn that recording into a skill that replays the flow with Hermes'
+then tells `/learn` how to turn that recording into a skill that replays the flow with Thor'
 browser tools.
 
 ```
@@ -20,15 +20,15 @@ hermes plugins install workflow-record
 ```
 
 It adds one CLI command (`hermes record`) and one skill (`workflow-record:replay-recording`). No
-model tools, no hooks, nothing runs during chats. The only dependency is `websockets`, which Hermes
+model tools, no hooks, nothing runs during chats. The only dependency is `websockets`, which Thor
 already ships.
 
 ## Record
 
-1. Start a browser Hermes can reach over CDP. Any of these works:
-   - in a Hermes chat, `/browser connect` (launches Chrome with remote debugging on port 9222), or
+1. Start a browser Thor can reach over CDP. Any of these works:
+   - in a Thor chat, `/browser connect` (launches Chrome with remote debugging on port 9222), or
    - start it yourself: `google-chrome --remote-debugging-port=9222 --user-data-dir=<dir>`, or
-   - point Hermes at an existing endpoint with `browser.cdp_url` in `config.yaml`.
+   - point Thor at an existing endpoint with `browser.cdp_url` in `config.yaml`.
 2. Open the page where the workflow starts. With other tabs open, close them first: CDP
    does not reveal which tab is frontmost, so the recorder captures the browser's first
    web-page tab (see the One tab limit), which may not be the tab you are looking at.
@@ -38,7 +38,7 @@ already ships.
    hermes record --slug shop-login
    ```
 
-4. Do the workflow in the browser, then press `Ctrl-C` in the terminal. Hermes saves the recording
+4. Do the workflow in the browser, then press `Ctrl-C` in the terminal. Thor saves the recording
    and prints the next step.
 
 The endpoint is taken from `--cdp URL`, else `BROWSER_CDP_URL`, else `browser.cdp_url`, else
@@ -90,19 +90,19 @@ hermes record --cdp http://127.0.0.1:9333 --slug checkout
    whose `autocomplete` is `current-password`, `new-password`, `one-time-code`, `cc-number` or
    `cc-csc`. It sends `{SECRET:<field name>}` instead, so the value never crosses the DevTools
    socket. Clicks never copy a field's value either (only button labels and element text).
-2. **In Hermes.** Before anything is saved, the normalizer masks again from the field type and
+2. **In Thor.** Before anything is saved, the normalizer masks again from the field type and
    autocomplete hint the page reported, and drops any "text" on a click that landed on a form
    field. A page that changes an input's type mid-flight, or a hand-made event, still cannot put
    a raw password in the file.
 
 Placeholders are resolved only at replay time: the replay skill fills logins, one-time codes and
 cards through `browser_vault` (saved logins or a masked prompt, so the value never enters the
-conversation), or through an env var / secret reference you set yourself. Hermes never asks you to
+conversation), or through an env var / secret reference you set yourself. Thor never asks you to
 paste a secret into chat and never writes one into a skill.
 
 ## Turn a recording into a skill
 
-`hermes record` ends by printing the exact line. In a Hermes chat:
+`hermes record` ends by printing the exact line. In a Thor chat:
 
 ```
 /learn the browser workflow recorded in /home/me/.hermes/recordings/shop-login-20261021-120000.json (follow the workflow-record:replay-recording skill)
@@ -136,7 +136,7 @@ Then use the new skill like any other: "log into the shop and check my order sta
 
 ## Configuration
 
-None. The CDP endpoint uses Hermes' existing settings:
+None. The CDP endpoint uses Thor' existing settings:
 
 ```bash
 hermes config set browser.cdp_url http://127.0.0.1:9222

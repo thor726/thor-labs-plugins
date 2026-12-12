@@ -243,7 +243,7 @@ class DingTalkAdapter(BasePlatformAdapter):
     async def connect(self, *, is_reconnect: bool = False) -> bool:
         """Connect to DingTalk via Stream Mode."""
         for ok, problem in ((DINGTALK_STREAM_AVAILABLE, "dingtalk-stream not installed. Reinstall the plugin: hermes plugins update dingtalk"),
-                            (HTTPX_AVAILABLE, "httpx not installed (a Hermes core dependency)"),
+                            (HTTPX_AVAILABLE, "httpx not installed (a Thor core dependency)"),
                             (self._client_id and self._client_secret, "DINGTALK_CLIENT_ID and DINGTALK_CLIENT_SECRET required")):
             if not ok:
                 logger.warning("[%s] " + problem, self.name)
@@ -734,7 +734,7 @@ class DingTalkAdapter(BasePlatformAdapter):
     ) -> tuple[list[str], list[str]]:
         """Download resolved DingTalk remote media URLs into local cache paths.
 
-        Hermes core native admission requires local absolute paths in ``media_urls``
+        Thor core native admission requires local absolute paths in ``media_urls``
         and drops remote URLs with a placeholder note.
         """
         from utils.url_safety import create_ssrf_safe_async_client, is_safe_url

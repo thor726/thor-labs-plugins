@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hermes dispatch program for Kubernetes: one pod per Hermes session, files on a PVC so pause keeps them.
+# Thor dispatch program for Kubernetes: one pod per Thor session, files on a PVC so pause keeps them.
 set -euo pipefail
 op=$1 id=$2
 shift 2

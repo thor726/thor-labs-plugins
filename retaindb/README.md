@@ -1,10 +1,10 @@
-<p align="center"><img src="../assets/retaindb.jpg" alt="RetainDB, a Hermes Labs plugin" width="100%"></p>
+<p align="center"><img src="../assets/retaindb.jpg" alt="RetainDB, a Thor Labs plugin" width="100%"></p>
 
 # RetainDB Memory Provider
 
-> **Labs plugin: works, but unsupported.** RetainDB is now a Hermes Labs plugin: built by Nous Research, not supported, and likely not maintained going forward. Fixes from the community are welcome. See [what "labs" means](../README.md#what-labs-means).
+> **Labs plugin: works, but unsupported.** RetainDB is now a Thor Labs plugin: built by Thor Labs, not supported, and likely not maintained going forward. Fixes from the community are welcome. See [what "labs" means](../README.md#what-labs-means).
 
-Part of [Hermes Labs Plugins](../README.md): built by Nous Research, **not supported**. Formerly built into
+Part of [Thor Labs Plugins](../README.md): built by Thor Labs, **not supported**. Formerly built into
 [hermes-agent](https://github.com/NousResearch/hermes-agent) core (`plugins/memory/retaindb`); this directory carries its full history.
 Profiles that had `memory.provider: retaindb` get this plugin installed automatically by `hermes update` or the next agent start.
 
@@ -20,7 +20,7 @@ Cloud memory API with hybrid search (Vector + BM25 + Reranking) and 7 memory typ
 ## Requirements
 
 - RetainDB account ($20/month) from [retaindb.com](https://www.retaindb.com)
-- `requests` is part of Hermes's core dependencies; no separate SDK install is needed. For damaged dependencies, use `hermes pm repair` and restart Hermes.
+- `requests` is part of Thor's core dependencies; no separate SDK install is needed. For damaged dependencies, use `hermes pm repair` and restart Thor.
 
 ## Setup
 

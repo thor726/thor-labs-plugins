@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Search global patents and scientific literature through Patsnap's hosted MCP server (connect.patsnap.com), with a patsnap-search workflow skill bundled. Needs PATSNAP_API_KEY from the Patsnap Open Platform.",
   "author": {
-    "name": "Nous Research",
+    "name": "Thor Labs",
     "url": "https://github.com/NousResearch"
   },
   "homepage": "https://github.com/NousResearch/hermes-labs-plugins/tree/main/patsnap",

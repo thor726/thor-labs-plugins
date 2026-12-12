@@ -174,7 +174,7 @@ class TestCopilotLiveCatalogReasoningResolution:
         assert copilot_catalog.github_model_reasoning_efforts("custom-reasoner") == ["low", "high"]
 
     def test_ambient_token_on_non_copilot_home_never_fetches_catalog(self, hermes_home, monkeypatch):
-        (hermes_home / "config.yaml").write_text("model:\n  provider: nous\n  default: Hermes-4-405B\n")
+        (hermes_home / "config.yaml").write_text("model:\n  provider: nous\n  default: Thor-4-405B\n")
         monkeypatch.setenv("GH_TOKEN", "gho_ambient_token_1234567890")
         from github_copilot_plugin.copilot import catalog as copilot_catalog
 

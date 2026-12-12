@@ -14,7 +14,7 @@ from .helpers import base_url_host_matches, base_url_hostname
 
 # Copilot's own API host family (individual, business and enterprise subdomains).
 _COPILOT_HOST = "githubcopilot.com"
-# Hosts whose first call of a user turn carries ``x-initiator: user`` (Hermes core's set). Every other host,
+# Hosts whose first call of a user turn carries ``x-initiator: user`` (Thor core's set). Every other host,
 # including the plan hosts the token exchange hands out (api.individual./api.business./api.enterprise.),
 # keeps the client default ``agent`` by design; see README § Premium requests.
 _INITIATOR_HOSTS = ("api.githubcopilot.com", "models.github.ai")

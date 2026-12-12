@@ -1,4 +1,4 @@
-"""The adapter's user-facing strings, in every language Hermes core shipped them in.
+"""The adapter's user-facing strings, in every language Thor core shipped them in.
 
 Core carried these keys in its bundled ``locales/*.yaml`` until Yuanbao left core. The plugin
 keeps those texts as defaults and honors the core catalog's profile-specific translations.

@@ -72,7 +72,7 @@ def _read_json(path: Path) -> tuple[Any, Note]:
     if not path.exists():
         return None, "absent"
     try:
-        # utf-8-sig: Windows editors may leave a BOM, which Hermes' own readers accept.
+        # utf-8-sig: Windows editors may leave a BOM, which Thor' own readers accept.
         return json.loads(path.read_text(encoding="utf-8-sig")), None
     except (OSError, ValueError) as exc:
         return None, f"unreadable ({type(exc).__name__})"
@@ -338,7 +338,7 @@ def kanban_db_location() -> Path:
     pins the file; otherwise the board is ``HERMES_KANBAN_BOARD``, else ``<root>/kanban/current``,
     else ``default`` (whose DB is ``<root>/kanban.db``), and a named board that does not exist or
     is archived falls back to ``default``. ``<root>`` is ``HERMES_KANBAN_HOME`` or the default
-    Hermes root: the board is shared by every profile by design."""
+    Thor root: the board is shared by every profile by design."""
     pin = os.environ.get("HERMES_KANBAN_DB", "").strip()
     if pin:
         return Path(pin).expanduser()

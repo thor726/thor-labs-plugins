@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hermes dispatch program for Docker: one container per Hermes session.
+# Thor dispatch program for Docker: one container per Thor session.
 #   hermes config set plugins.entries.dispatch.settings.program /path/to/docker.sh
 set -euo pipefail
 op=$1 id=$2
@@ -12,7 +12,7 @@ case "$op" in
 				"$HERMES_SANDBOX_IMAGE" sleep infinity >/dev/null
 		;;
 	exec)
-		# Forward the skill/env-passthrough values Hermes put in our environment (names only on argv).
+		# Forward the skill/env-passthrough values Thor put in our environment (names only on argv).
 		env_args=()
 		for name in ${HERMES_SANDBOX_ENV:-}; do env_args+=(-e "$name"); done
 		exec docker exec -i ${env_args[@]+"${env_args[@]}"} "$id" "$@"

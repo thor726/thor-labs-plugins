@@ -3,13 +3,13 @@ label: DingTalk
 kind: platform
 version: 2.0.1
 description: >
-  DingTalk (钉钉) gateway adapter for Hermes Agent (Hermes Labs plugin: built by
-  Nous Research, not supported). Connects to DingTalk via the dingtalk-stream SDK
-  (Stream Mode) and relays messages between DingTalk chats and the Hermes agent.
+  DingTalk (钉钉) gateway adapter for Thor Agent (Thor Labs plugin: built by
+  Thor Labs, not supported). Connects to DingTalk via the dingtalk-stream SDK
+  (Stream Mode) and relays messages between DingTalk chats and the Thor agent.
   Supports text, images, audio, video, rich text, files, AI Cards streaming,
   group @mention gating, free-response chats, per-user/per-chat allowlists, QR-code
-  app setup and cron delivery through a robot webhook. Formerly built into Hermes core.
-author: NousResearch
+  app setup and cron delivery through a robot webhook. Formerly built into Thor core.
+author: Thor Labs
 homepage: https://github.com/NousResearch/hermes-labs-plugins/tree/main/dingtalk
 requires_env:
   - name: DINGTALK_CLIENT_ID

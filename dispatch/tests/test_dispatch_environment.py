@@ -2,7 +2,7 @@
 
 The fake program keeps each "sandbox" as a directory under ``$FAKE_SANDBOX_ROOT``: ``spawn`` creates it,
 ``exec`` runs the argv with that directory as ``$HOME``, ``pause``/``delete`` are logged (``delete`` also
-removes it). Everything Hermes does goes through ``<program> <operation> <id> [argv...]``.
+removes it). Everything Thor does goes through ``<program> <operation> <id> [argv...]``.
 """
 
 import sys

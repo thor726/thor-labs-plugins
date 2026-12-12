@@ -2,7 +2,7 @@
 name: replay-recording
 description: Turn a hermes record browser recording into a skill.
 version: 0.1.0
-author: Nous Research
+author: Thor Labs
 license: MIT
 metadata:
   hermes:

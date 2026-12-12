@@ -8,7 +8,7 @@ from typing import Any
 
 
 def _cli_status() -> tuple[dict[str, Any], Exception | None]:
-    """Hermes' launch details for the Copilot CLI (command, base_url), or the reason it can't run."""
+    """Thor' launch details for the Copilot CLI (command, base_url), or the reason it can't run."""
     from hermes_cli.auth import resolve_external_process_provider_credentials
     try:
         return resolve_external_process_provider_credentials("copilot-acp"), None
@@ -18,7 +18,7 @@ def _cli_status() -> tuple[dict[str, Any], Exception | None]:
 
 def account_status() -> dict[str, Any]:
     """Status for copilot-acp. ``logged_in`` only on positive evidence (a supported env token); the CLI
-    keeps its own login, which Hermes does not read (catalog rule 11), so the unverified state reads
+    keeps its own login, which Thor does not read (catalog rule 11), so the unverified state reads
     "managed by the Copilot CLI" — never signed out."""
     from ..copilot.credentials import copilot_cli_auth_evidence
     creds, error = _cli_status()
@@ -56,9 +56,9 @@ def _model_flow_copilot_acp(current_model):
     resolved_command = creds.get("command") or "copilot"
     effective_base = creds.get("base_url") or "acp://copilot"
 
-    say("  GitHub Copilot ACP delegates Hermes turns to `copilot --acp`.",
-        "  Hermes currently starts its own ACP subprocess for each request.",
-        "  Hermes uses your selected model as a hint for the Copilot ACP session.",
+    say("  GitHub Copilot ACP delegates Thor turns to `copilot --acp`.",
+        "  Thor currently starts its own ACP subprocess for each request.",
+        "  Thor uses your selected model as a hint for the Copilot ACP session.",
         f"  Command: {resolved_command}", f"  Backend marker: {effective_base}", "")
     if error is not None:
         say(f"  ⚠ {error}", "  Set HERMES_COPILOT_ACP_COMMAND or COPILOT_CLI_PATH if Copilot CLI is installed elsewhere.")

@@ -1,21 +1,21 @@
-<p align="center"><img src="../assets/yuanbao.jpg" alt="Yuanbao, a Hermes Labs plugin" width="100%"></p>
+<p align="center"><img src="../assets/yuanbao.jpg" alt="Yuanbao, a Thor Labs plugin" width="100%"></p>
 
 # Yuanbao
 
-> **Labs plugin: works, but unsupported.** Yuanbao is now a Hermes Labs plugin: built by Nous Research, not supported, and likely not maintained going forward. Fixes from the community are welcome. See [what "labs" means](../README.md#what-labs-means).
+> **Labs plugin: works, but unsupported.** Yuanbao is now a Thor Labs plugin: built by Thor Labs, not supported, and likely not maintained going forward. Fixes from the community are welcome. See [what "labs" means](../README.md#what-labs-means).
 
-Part of [Hermes Labs Plugins](../README.md): built by Nous Research, **not supported**. Formerly built into
+Part of [Thor Labs Plugins](../README.md): built by Thor Labs, **not supported**. Formerly built into
 [hermes-agent](https://github.com/NousResearch/hermes-agent) core (`plugins/platforms/yuanbao` and
 `tools/yuanbao_tools.py`); this directory carries their full history.
 
-Connect Hermes to [Yuanbao](https://yuanbao.tencent.com/), Tencent's messaging platform. The adapter keeps a
+Connect Thor to [Yuanbao](https://yuanbao.tencent.com/), Tencent's messaging platform. The adapter keeps a
 persistent WebSocket connection (HMAC-signed sign token) and supports direct (C2C) and group conversations,
 plus the `yuanbao` toolset: `yb_query_group_info`, `yb_query_group_members`, `yb_send_dm`,
 `yb_search_sticker` and `yb_send_sticker`.
 
 Everything an existing setup relies on is unchanged: platform name `yuanbao`, toolset `yuanbao`, the yb_*
 tool names, every `YUANBAO_*` env var, `platforms.yuanbao` (and the legacy `gateway.yuanbao`) config keys and
-`YUANBAO_HOME_CHANNEL`. Hermes installs this plugin automatically for profiles that used the built-in
+`YUANBAO_HOME_CHANNEL`. Thor installs this plugin automatically for profiles that used the built-in
 Yuanbao platform.
 
 ## Install
@@ -24,14 +24,14 @@ Yuanbao platform.
 hermes plugins install yuanbao
 ```
 
-Needs a Hermes release in which Yuanbao has left core. On an older Hermes the plugin stays inactive and
-logs one line (`the plugin stays inactive until core drops it`): that Hermes still ships its own Yuanbao
+Needs a Thor release in which Yuanbao has left core. On an older Thor the plugin stays inactive and
+logs one line (`the plugin stays inactive until core drops it`): that Thor still ships its own Yuanbao
 support, which keeps working.
 
 The check is whether core's Yuanbao files are present (`plugins/platforms/yuanbao/` or
-`tools/yuanbao_tools.py`), not whether core's built-in Yuanbao is enabled. On such a Hermes the plugin stays
+`tools/yuanbao_tools.py`), not whether core's built-in Yuanbao is enabled. On such a Thor the plugin stays
 inactive even if you disabled the built-in (`plugins.disabled: [yuanbao-platform]`), so neither runs:
-re-enable the built-in there, or update Hermes.
+re-enable the built-in there, or update Thor.
 
 ## Setup
 
@@ -151,20 +151,20 @@ platforms:
   network access to the API domain.
 - **Media uploads fail**: check `YUANBAO_API_DOMAIN` and that media upload is enabled for your bot.
 - **Frequent disconnects**: run `hermes gateway run -vv` for verbose logs and look for the error pattern
-  (older Chinese docs said `HERMES_LOG_LEVEL=debug`; Hermes does not read that variable).
+  (older Chinese docs said `HERMES_LOG_LEVEL=debug`; Thor does not read that variable).
 
 ## Disclosure
 
 - The adapter talks to Tencent's Yuanbao bot endpoints: the sign-token API (`YUANBAO_API_DOMAIN`, default
   `https://bot.yuanbao.tencent.com`), the bot WebSocket (`YUANBAO_WS_URL`, default
   `wss://bot-wss.yuanbao.tencent.com/wss/connection`) and Tencent COS for media upload/download. Sign-token
-  requests carry the Hermes version, the OS name (`sys.platform`) and an instance id header; the instance
+  requests carry the Thor version, the OS name (`sys.platform`) and an instance id header; the instance
   id is a fixed value (`17`), the same for every install, not a per-install identifier. The WebSocket AUTH_BIND frame carries the same version, OS and instance id.
 - It downloads public media URLs found in received messages and quoted replies (images, files) so the
   agent can see them, and URLs the agent passes to the send tools. Those requests go to whatever host the
   URL names, not only Tencent; private, loopback and link-local targets are refused, every redirect hop
   is re-checked, and downloads are size-capped.
-- Received media is cached in the Hermes media cache of the profile; the home channel is written to the
+- Received media is cached in the Thor media cache of the profile; the home channel is written to the
   profile's `.env` / `config.yaml` when set by `/sethome` or auto-sethome.
 - No telemetry of its own.
 

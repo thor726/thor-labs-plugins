@@ -1,4 +1,4 @@
-"""Plugin wiring through Hermes' real discovery path against a temp HERMES_HOME: the
+"""Plugin wiring through Thor' real discovery path against a temp HERMES_HOME: the
 ``hermes record`` command and the replay skill exist only when the plugin is enabled, and the
 registered command works end to end (manual recording -> file -> --list)."""
 

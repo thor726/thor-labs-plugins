@@ -1,6 +1,6 @@
 """GitHub Copilot model providers: ``copilot`` (Copilot API) and ``copilot-acp`` (Copilot CLI over ACP).
 
-Hermes imports this file through provider discovery (``kind: model-provider``), never through
+Thor imports this file through provider discovery (``kind: model-provider``), never through
 ``register(ctx)``. Both profiles register here, once, and only on a core that no longer bundles
 Copilot and carries the generic provider seams the profiles fill (hermes-agent#144788). On an
 older core this plugin registers nothing and logs one warning: that core still serves Copilot
@@ -40,16 +40,16 @@ def inert_reason() -> str | None:
     from providers.base import ProviderProfile
 
     if bundled := _bundled_copilot_dirs():
-        return f"this Hermes core still bundles GitHub Copilot ({bundled[0]})"
+        return f"this Thor core still bundles GitHub Copilot ({bundled[0]})"
     if missing := [name for name in _REQUIRED_SEAMS if not hasattr(ProviderProfile, name)]:
-        return f"this Hermes core lacks the provider seams the plugin needs ({', '.join(missing)})"
+        return f"this Thor core lacks the provider seams the plugin needs ({', '.join(missing)})"
     return None
 
 
 def _register() -> bool:
     reason = inert_reason()
     if reason:
-        logger.warning("github-copilot plugin is inactive: %s. Update Hermes; until then the core's "
+        logger.warning("github-copilot plugin is inactive: %s. Update Thor; until then the core's "
                        "own Copilot support is used.", reason)
         return False
     from providers import register_provider

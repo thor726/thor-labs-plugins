@@ -73,7 +73,7 @@ def test_no_core_wiring_left(module, name):
     except ModuleNotFoundError:
         table = None
     if table is None:
-        pytest.skip(f"{module}.{name} is gone from this Hermes core")
+        pytest.skip(f"{module}.{name} is gone from this Thor core")
     # dict keyed by Platform / route name, or the wizard's list of {"key": ...} rows.
     keys = {row["key"] if isinstance(row, dict) else getattr(row, "value", row) for row in table}
     assert "yuanbao" not in keys

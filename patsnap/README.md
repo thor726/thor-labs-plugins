@@ -1,8 +1,8 @@
 # Patsnap
 
-> Part of [Hermes Labs Plugins](../README.md): built by Nous Research, not supported.
+> Part of [Thor Labs Plugins](../README.md): built by Thor Labs, not supported.
 
-Search global patents and scientific literature from Hermes through
+Search global patents and scientific literature from Thor through
 [Patsnap](https://www.patsnap.com)'s own hosted MCP server. Patent search covers WIPO/PCT, EPO,
 USPTO, CNIPA, JPO, KIPO and many more authorities; literature search covers PubMed, Nature, arXiv
 and other journals and repositories. The agent can also resolve a company to its standard patent
@@ -23,7 +23,7 @@ hermes plugins install patsnap
 hermes plugins enable patsnap
 ```
 
-Then add your Patsnap API key. In Hermes Desktop: **Settings → Plugins → Patsnap**, paste it into
+Then add your Patsnap API key. In Thor Desktop: **Settings → Plugins → Patsnap**, paste it into
 *Patsnap API key*, Save. Without Desktop:
 
 ```bash
@@ -38,10 +38,10 @@ electrolyte-interface stability, newest first".
 
 ## How the key is sent
 
-Hermes reads `PATSNAP_API_KEY` from the active profile's `.env` or secret source when it connects
+Thor reads `PATSNAP_API_KEY` from the active profile's `.env` or secret source when it connects
 and sends it in an `apikey` request header. It is never put in the URL, so it does not appear in
-logs or the connection list, and Hermes drops the header if the server ever redirects to another
-origin. If the key is missing, Hermes does not connect and says which variable to set.
+logs or the connection list, and Thor drops the header if the server ever redirects to another
+origin. If the key is missing, Thor does not connect and says which variable to set.
 
 ## Tools
 
@@ -55,12 +55,12 @@ account, so the skill keeps searches small and fetches only what the answer need
 
 - Network: queries and record ids go to Patsnap's hosted service (`connect.patsnap.com`) under your
   key, and results come back from it. Nothing else is contacted.
-- Credentials: only `PATSNAP_API_KEY`, read through Hermes; the plugin has no code of its own.
+- Credentials: only `PATSNAP_API_KEY`, read through Thor; the plugin has no code of its own.
 - No local processes, files or telemetry.
 
 ## Attribution
 
 The MCP server is Patsnap's
 ([patsnap/patent-literature-search-mcp](https://github.com/patsnap/patent-literature-search-mcp),
-Apache-2.0). This package only points Hermes at it; the skill draws on Patsnap's published tool
+Apache-2.0). This package only points Thor at it; the skill draws on Patsnap's published tool
 guide.

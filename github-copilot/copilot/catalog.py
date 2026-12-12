@@ -39,7 +39,7 @@ STATIC_MODELS = (
     "gemini-3.1-pro-preview", "gemini-3-pro-preview", "gemini-3-flash-preview", "gemini-2.5-pro",
 )
 
-# OpenRouter-style ids -> Copilot ids. Dash-notation Claude ids are accepted too: Hermes' default
+# OpenRouter-style ids -> Copilot ids. Dash-notation Claude ids are accepted too: Thor' default
 # Claude IDs use hyphens (Anthropic native) but Copilot's API only accepts dot-notation, so a
 # copilot + hyphenated default would otherwise hit HTTP 400 "model_not_supported".
 MODEL_ALIASES: dict[str, str] = dict((

@@ -21,7 +21,7 @@ _INSTALL_HINT = "DingTalk SDK missing: reinstall the plugin (hermes plugins upda
 # PlatformEntry fields newer than some cores this plugin may load on (PlatformEntry raises TypeError on
 # unknown keys), so each is passed only when the running core has it.
 _OPTIONAL_ENTRY_KWARGS: dict[str, Any] = {
-    "dashboard_description": "Connect Hermes to DingTalk groups (钉钉).",
+    "dashboard_description": "Connect Thor to DingTalk groups (钉钉).",
     "docs_url": "https://open.dingtalk.com/document/orgapp/the-robot-development-process",
     "dashboard_env_vars": ("DINGTALK_CLIENT_ID", "DINGTALK_CLIENT_SECRET"),
     "ensure_deps_fn": ensure_dingtalk_deps,
@@ -65,7 +65,7 @@ def platform_kwargs() -> dict[str, Any]:
 
 
 def core_ships_dingtalk() -> bool:
-    """True on a Hermes core that still bundles DingTalk (``plugins/platforms/dingtalk``).
+    """True on a Thor core that still bundles DingTalk (``plugins/platforms/dingtalk``).
 
     Looks only inside the imported package's own ``__path__``: a plain ``find_spec`` also consults meta-path
     finders (e.g. an editable install of a different checkout) and can report a module the running core
@@ -81,10 +81,10 @@ def core_ships_dingtalk() -> bool:
 
 
 def register(ctx) -> None:
-    """Plugin entry point — called by the Hermes plugin loader."""
+    """Plugin entry point — called by the Thor plugin loader."""
     if core_ships_dingtalk():
         # Registering on top of the built-in would replace core's adapter.
-        logger.info("dingtalk: this Hermes core still ships DingTalk built in; "
+        logger.info("dingtalk: this Thor core still ships DingTalk built in; "
                     "the plugin stays inactive until core drops it")
         return
     ctx.register_platform(**platform_kwargs())

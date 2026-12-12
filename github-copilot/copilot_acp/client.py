@@ -11,10 +11,10 @@ from agent.acp_client import ACPClient
 _DEPRECATION_REQUIRED = ("gh-copilot",)
 _DEPRECATION_MARKERS = ("has been deprecated", "no commands will be executed")
 _DEPRECATED_CLI_ERROR = (
-    "Hermes ACP mode requires the NEW GitHub Copilot CLI (github.com/github/copilot-cli), but the binary it just "
+    "Thor ACP mode requires the NEW GitHub Copilot CLI (github.com/github/copilot-cli), but the binary it just "
     "spawned is the deprecated `gh copilot` extension.\n\n"
     "Install the new CLI:\n  npm install -g @github/copilot\n  # then verify with: copilot --help\n\n"
-    "If `copilot` already resolves to the new CLI but you still see this,\npoint Hermes at it explicitly:\n"
+    "If `copilot` already resolves to the new CLI but you still see this,\npoint Thor at it explicitly:\n"
     "  export HERMES_COPILOT_ACP_COMMAND=/path/to/new/copilot\n\n"
     "Alternative: use the `copilot` provider (no ACP, hits the Copilot API\ndirectly with a Copilot subscription "
     "token) via `hermes setup`.\n\nOriginal error:\n"
@@ -40,7 +40,7 @@ class CopilotACPClient(ACPClient):
     placeholder_model = "copilot-acp"
     label = "Copilot ACP"
     missing_command_hint = "Install GitHub Copilot CLI or set HERMES_COPILOT_ACP_COMMAND/COPILOT_CLI_PATH."
-    # The CLI keeps its own login (Hermes never reads it); `copilot login` is its terminal sign-in command.
+    # The CLI keeps its own login (Thor never reads it); `copilot login` is its terminal sign-in command.
     auth_required_hint = "Run `copilot login` to sign in to the GitHub Copilot CLI."
     unsupported_transport_hint = (
         "Either install a CLI that ships with --acp support (e.g. `@github/copilot` late 2025+), or set "

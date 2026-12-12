@@ -1,41 +1,41 @@
-<p align="center"><img src="../assets/wecom.jpg" alt="WeCom, a Hermes Labs plugin" width="100%"></p>
+<p align="center"><img src="../assets/wecom.jpg" alt="WeCom, a Thor Labs plugin" width="100%"></p>
 
-# WeCom (Enterprise WeChat) for Hermes Agent
+# WeCom (Enterprise WeChat) for Thor Agent
 
-> **Labs plugin: works, but unsupported.** WeCom is now a Hermes Labs plugin: built by Nous Research, not supported, and likely not maintained going forward. Fixes from the community are welcome. See [what "labs" means](../README.md#what-labs-means).
+> **Labs plugin: works, but unsupported.** WeCom is now a Thor Labs plugin: built by Thor Labs, not supported, and likely not maintained going forward. Fixes from the community are welcome. See [what "labs" means](../README.md#what-labs-means).
 
-Part of [Hermes Labs Plugins](../README.md): built by Nous Research, **not supported**. Formerly built into
+Part of [Thor Labs Plugins](../README.md): built by Thor Labs, **not supported**. Formerly built into
 [hermes-agent](https://github.com/NousResearch/hermes-agent) core (`plugins/platforms/wecom`); this directory
 carries its full history.
 
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) plugin for
+[Thor Agent](https://github.com/NousResearch/hermes-agent) plugin for
 [WeCom](https://work.weixin.qq.com/) (企业微信, Enterprise WeChat). One plugin, two gateway platforms:
 
-1. **`wecom`: AI Bot mode.** Hermes connects out to WeCom's `openws` WebSocket gateway with a bot ID
+1. **`wecom`: AI Bot mode.** Thor connects out to WeCom's `openws` WebSocket gateway with a bot ID
    and secret, so no public endpoint is needed. Replies stream natively (WeCom's `stream` message
    type gives a typing animation and cumulative updates), images, files, video and AMR voice send as
    native media, and long inbound messages split by the client are merged back together.
    `hermes gateway setup` can fetch the bot credentials by scanning a QR code in the WeCom app.
-2. **`wecom_callback`: self-built app mode.** Hermes serves an HTTP callback endpoint
+2. **`wecom_callback`: self-built app mode.** Thor serves an HTTP callback endpoint
    (`/wecom/callback`, port `8645` by default) that WeCom POSTs encrypted XML to; it verifies and
    decrypts each message (AES, `EncodingAESKey`), acknowledges at once, and replies through the
    app's `message/send` API. Several apps can share one endpoint (`platforms.wecom_callback.extra.apps`).
 
-This used to be built into Hermes core. It now ships as a standalone plugin with the same platform
-names, env vars and config keys. **If you already used WeCom with Hermes, you don't need to change
+This used to be built into Thor core. It now ships as a standalone plugin with the same platform
+names, env vars and config keys. **If you already used WeCom with Thor, you don't need to change
 anything:** homes that used WeCom get the plugin installed automatically on `hermes update` or the
 first start after updating. New users install it themselves; it is not installed by default.
 
 ## Install
 
-From the Hermes plugin catalog:
+From the Thor plugin catalog:
 
 ```bash
 hermes plugins install wecom
 ```
 
 Python dependencies: `aiohttp`, `httpx`, `defusedxml` (safe parsing of untrusted callback XML) and
-`cryptography`, resolved under Hermes's own pins. It needs a Hermes Agent release of `0.23.2` or newer.
+`cryptography`, resolved under Thor's own pins. It needs a Thor Agent release of `0.23.2` or newer.
 
 ## Configuration
 
@@ -75,7 +75,7 @@ binds the callback port. Point the app's **Receive messages** URL at
 
 ## Development
 
-The tests import Hermes core, so run them with a hermes-agent checkout on `PYTHONPATH`:
+The tests import Thor core, so run them with a hermes-agent checkout on `PYTHONPATH`:
 
 ```bash
 cd wecom

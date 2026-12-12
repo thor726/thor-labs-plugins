@@ -20,9 +20,9 @@ logger = logging.getLogger(__name__)
 
 # The provider ids that select this plugin's Copilot API profile (name + aliases in copilot/__init__.py).
 COPILOT_PROVIDER_IDS = frozenset({"copilot", "github-copilot", "github-models", "github-model", "github"})
-# Written only by Hermes' own Copilot sign-in (``hermes model``, Desktop) or pasted for Copilot.
+# Written only by Thor' own Copilot sign-in (``hermes model``, Desktop) or pasted for Copilot.
 _COPILOT_ONLY_ENV_VAR = "COPILOT_GITHUB_TOKEN"
-# Pool rows a user created through a Hermes flow (``hermes auth add copilot``, with or without --api-key).
+# Pool rows a user created through a Thor flow (``hermes auth add copilot``, with or without --api-key).
 _EXPLICIT_POOL_SOURCES = frozenset({"manual", "device_code"})
 
 _user_flow: contextvars.ContextVar[bool] = contextvars.ContextVar("copilot_user_flow", default=False)

@@ -2,7 +2,7 @@
 name: patsnap-search
 description: "Use when searching patents or scientific papers (prior art, assignees, legal status) through the Patsnap MCP server."
 version: 0.1.0
-author: Nous Research
+author: Thor Labs
 license: MIT
 metadata:
   tags: "patents, prior-art, literature, patsnap, research, mcp"

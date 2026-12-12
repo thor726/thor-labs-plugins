@@ -93,7 +93,7 @@ def test_inert_when_core_still_ships_wecom(monkeypatch, caplog):
         register_mod.register(ctx)
     assert ctx.platforms == []
     assert [r.getMessage() for r in caplog.records if "stays inactive" in r.getMessage()] == [
-        "wecom: this Hermes core still ships WeCom built in; the plugin stays inactive until core drops it"]
+        "wecom: this Thor core still ships WeCom built in; the plugin stays inactive until core drops it"]
 
 
 def _fake_core(monkeypatch, root):

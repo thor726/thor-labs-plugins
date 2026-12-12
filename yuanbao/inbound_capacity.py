@@ -25,7 +25,7 @@ GROUP_MAX_ACTIVE_QUEUES = 64
 GROUP_OVERLOAD_NOTICE_INTERVAL_S = 30.0
 GROUP_OVERLOAD_NOTICE_KEYS = 256
 GROUP_OVERLOAD_NOTICE = (
-    "Hermes is handling as much from this chat as it can right now. This message was not queued; "
+    "Thor is handling as much from this chat as it can right now. This message was not queued; "
     "please resend it after the current turn finishes. Owner controls such as /stop are still available."
 )
 

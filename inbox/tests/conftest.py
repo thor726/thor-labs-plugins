@@ -33,7 +33,7 @@ def hermes_home(tmp_path, monkeypatch):
     home = tmp_path / "hermes-home"
     home.mkdir()
     monkeypatch.setenv("HERMES_HOME", str(home))
-    # The kanban board lives at the default Hermes root, which resolves to the REAL ~/.hermes
+    # The kanban board lives at the default Thor root, which resolves to the REAL ~/.hermes
     # whenever tmp_path sits under it; pin it to the temp home explicitly.
     monkeypatch.setenv("HERMES_KANBAN_HOME", str(home))
     for var in ("HERMES_KANBAN_DB", "HERMES_KANBAN_BOARD", "HERMES_DELEGATED_CHILD_CONTEXT"):

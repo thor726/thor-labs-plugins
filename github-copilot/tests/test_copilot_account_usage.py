@@ -234,7 +234,7 @@ def test_pool_only_login_resolves_non_dead_entry_without_env_vars(hermes_home, m
 
 def test_ambient_gh_token_and_github_models_never_call_user_endpoint(hermes_home, monkeypatch):
     monkeypatch.setenv("GH_TOKEN", RAW_TOKEN_2)
-    (hermes_home / "config.yaml").write_text("model:\n  provider: nous\n  default: Hermes-4-405B\n")
+    (hermes_home / "config.yaml").write_text("model:\n  provider: nous\n  default: Thor-4-405B\n")
     calls = _stub_user_endpoint(monkeypatch, lambda *_a: pytest.fail("should not query GitHub"))
 
     # Ambient GH_TOKEN in a home that never chose Copilot: silent None.

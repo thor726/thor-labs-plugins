@@ -145,7 +145,7 @@ def callback_platform_kwargs() -> dict[str, Any]:
 
 
 def core_ships_wecom() -> bool:
-    """True on a Hermes core that still bundles WeCom (``plugins/platforms/wecom``).
+    """True on a Thor core that still bundles WeCom (``plugins/platforms/wecom``).
 
     Looks only inside the imported package's own ``__path__``: a plain ``find_spec`` also consults meta-path
     finders (e.g. an editable install of a different checkout) and can report a module the running core
@@ -161,10 +161,10 @@ def core_ships_wecom() -> bool:
 
 
 def register(ctx) -> None:
-    """Plugin entry point — called by the Hermes plugin loader."""
+    """Plugin entry point — called by the Thor plugin loader."""
     if core_ships_wecom():
         # Registering on top of the built-in would replace core's adapters with a second copy.
-        logger.info("wecom: this Hermes core still ships WeCom built in; "
+        logger.info("wecom: this Thor core still ships WeCom built in; "
                     "the plugin stays inactive until core drops it")
         return
     ctx.register_platform(**platform_kwargs())

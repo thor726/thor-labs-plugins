@@ -1,9 +1,9 @@
 # Inbox
 
-> **Labs plugin: works, but unsupported.** Nous Research built it and does not maintain it. See
+> **Labs plugin: works, but unsupported.** Thor Labs built it and does not maintain it. See
 > [what "labs" means](../README.md#what-labs-means).
 
-`hermes inbox` shows everything Hermes has in flight for the active profile in one read-only view:
+`hermes inbox` shows everything Thor has in flight for the active profile in one read-only view:
 what needs your attention, what is running, which background results are waiting, what is
 scheduled and which chat surfaces are open. Inspired by Cursor's Inbox.
 
@@ -41,7 +41,7 @@ hermes plugins install inbox
 It adds one CLI command (`hermes inbox`) and the same report as an in-session `/inbox` slash
 command (CLI, TUI and gateway chats; long reports are cut just under 4096 characters for messaging
 surfaces). No model tools, no hooks, nothing runs during chats unless you type `/inbox`. No
-dependencies beyond Hermes itself. The agent can still use it: ask it to run `hermes inbox --json`
+dependencies beyond Thor itself. The agent can still use it: ask it to run `hermes inbox --json`
 in the terminal.
 
 ## Usage
@@ -67,11 +67,11 @@ always print so an empty inbox reads as all clear.
 ## What it reads
 
 Everything is read-only: JSON files are read as files, SQLite databases are opened with
-`mode=ro`, and session titles come from Hermes' read-only `SessionDB` attach. It never writes,
+`mode=ro`, and session titles come from Thor' read-only `SessionDB` attach. It never writes,
 repairs or prunes a store (SQLite may create a database's `-wal`/`-shm` sidecar files, as it does
 for any reader), and works whether or not a gateway is running. Paths resolve against
 the active profile's home (`HERMES_HOME`, or `hermes -p <profile>`), except the kanban board,
-which Hermes shares across profiles.
+which Thor shares across profiles.
 
 | Source | Store | If it is missing or unreadable |
 |---|---|---|
@@ -80,7 +80,7 @@ which Hermes shares across profiles.
 | Loops | `state_meta` rows keyed `loop:<session id>` in `<home>/state.db`, the JSON `LoopState` that `/loop` persists. `done` and `cleared` loops are history and are not shown. | Same. A tick more than 5 minutes late counts as overdue unless the last wakeup's turn is still running (`awaiting_response`). |
 | Cron jobs | `<home>/cron/jobs.json` | Same. |
 | Open chat surfaces | `<home>/runtime/active_sessions.json` (active-session leases), titles from `state.db` via `SessionDB(read_only=True)`. A lease counts only while its PID is alive and, when recorded, its process start time still matches (a recycled PID is not counted). | Same; without `state.db` the session id shows instead of the title. |
-| Kanban | The current board's `kanban.db`, resolved the documented way: `HERMES_KANBAN_DB`, else `HERMES_KANBAN_BOARD`, else `<root>/kanban/current`, else `<root>/kanban.db`, with `<root>` = `HERMES_KANBAN_HOME` or the default Hermes root. | Same. |
+| Kanban | The current board's `kanban.db`, resolved the documented way: `HERMES_KANBAN_DB`, else `HERMES_KANBAN_BOARD`, else `<root>/kanban/current`, else `<root>/kanban.db`, with `<root>` = `HERMES_KANBAN_HOME` or the default Thor root. | Same. |
 
 Every section that could not be read is named at the bottom of the text view ("Not read") and in
 the `sources` field of the JSON (`"read"`, `"absent"` or `"unreadable (...)"`).
@@ -100,7 +100,7 @@ cd inbox
 HERMES_AGENT_REPO=../../hermes-agent PYTHONPATH=../../hermes-agent python -m pytest -q
 ```
 
-The tests seed a temp `HERMES_HOME` through Hermes' own writers (`SessionDB` for `state.db`,
+The tests seed a temp `HERMES_HOME` through Thor' own writers (`SessionDB` for `state.db`,
 `kanban_db.init_db` for `kanban.db`), so the queries run against core's real schema, and they
 check that building the inbox writes nothing to the home it reads.
 

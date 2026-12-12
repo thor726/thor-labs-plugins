@@ -78,7 +78,7 @@ def _raw_model_ids(api_key: str) -> list:
 
 
 def pick_model_or_prompt(model_list, prompt: str, **kwargs):
-    """Hermes' radio picker when *model_list* is non-empty, else a free-text answer (None on Ctrl-C/EOF)."""
+    """Thor' radio picker when *model_list* is non-empty, else a free-text answer (None on Ctrl-C/EOF)."""
     if model_list:
         from hermes_cli.auth_model_picker import prompt_model_selection
         return prompt_model_selection(model_list, **kwargs)

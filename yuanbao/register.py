@@ -29,7 +29,7 @@ _SETUP_PLATFORM = {
         "1. Download the Yuanbao app from https://yuanbao.tencent.com/",
         "2. In the app, go to PAI → My Bot and create a new bot",
         "3. After the bot is created, copy the App ID and App Secret",
-        "4. Enter them below and Hermes will connect automatically over WebSocket",
+        "4. Enter them below and Thor will connect automatically over WebSocket",
     ],
     "vars": [
         {"name": "YUANBAO_APP_ID", "prompt": "App ID", "password": False,
@@ -140,7 +140,7 @@ def _send_target_kwargs(supported: set) -> dict[str, Any]:
 # unknown keys), so each is passed only when the running core has it.
 _OPTIONAL_ENTRY_KWARGS: dict[str, Any] = {
     "dashboard_label": "Yuanbao (元宝)",
-    "dashboard_description": "Connect Hermes to Tencent Yuanbao.",
+    "dashboard_description": "Connect Thor to Tencent Yuanbao.",
     # The adapter refuses to start without both, so the Channels card must ask for them before Enable.
     "dashboard_required_env": ("YUANBAO_APP_ID", "YUANBAO_APP_SECRET"),
     "config_connected_fn": config_connected_extra("app_id", "app_secret"),
@@ -174,7 +174,7 @@ def platform_kwargs() -> dict[str, Any]:
 
 
 def core_ships_yuanbao() -> bool:
-    """True on a Hermes core that still bundles Yuanbao (``plugins/platforms/yuanbao`` or
+    """True on a Thor core that still bundles Yuanbao (``plugins/platforms/yuanbao`` or
     ``tools/yuanbao_tools.py``, removed together when core dropped it).
 
     Looks only inside the imported packages' own ``__path__``: a plain ``find_spec`` also consults meta-path
@@ -194,10 +194,10 @@ def core_ships_yuanbao() -> bool:
 
 
 def register(ctx) -> None:
-    """Plugin entry point — called by the Hermes plugin loader."""
+    """Plugin entry point — called by the Thor plugin loader."""
     if core_ships_yuanbao():
         # Registering on top of the built-in would shadow core's yb_* tools and replace its adapter.
-        logger.info("yuanbao: this Hermes core still ships Yuanbao built in; "
+        logger.info("yuanbao: this Thor core still ships Yuanbao built in; "
                     "the plugin stays inactive until core drops it")
         return
     ctx.register_platform(**platform_kwargs())

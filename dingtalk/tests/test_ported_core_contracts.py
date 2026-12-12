@@ -1,4 +1,4 @@
-"""DingTalk cases that lived in Hermes core's shared test files until DingTalk left core, ported to the
+"""DingTalk cases that lived in Thor core's shared test files until DingTalk left core, ported to the
 plugin package (standalone send, allowlists, env-only credentials, the nested allowlist bridge, and the
 multiplexed secondary-profile scope)."""
 

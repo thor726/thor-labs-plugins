@@ -1,10 +1,10 @@
 [project]
 name = "hermes-dispatch"
 version = "1.0.0"
-description = "Dispatch-program terminal backend for Hermes Agent: bring your own sandbox (Hermes Labs plugin, unsupported)"
+description = "Dispatch-program terminal backend for Thor Agent: bring your own sandbox (Thor Labs plugin, unsupported)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 # No Python dependencies: your dispatch program drives whatever platform CLI or SDK it needs.
 dependencies = []

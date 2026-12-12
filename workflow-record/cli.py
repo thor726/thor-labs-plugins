@@ -46,7 +46,7 @@ def handle(args: argparse.Namespace) -> int:
 
 def _print_next_step(path: Path, count: int) -> None:
     print(f"\nSaved {count} steps -> {path}")
-    print("Review it, then turn it into a skill. In a Hermes chat, run:")
+    print("Review it, then turn it into a skill. In a Thor chat, run:")
     print(f"  /learn the browser workflow recorded in {path} (follow the {SKILL_REF} skill)")
 
 

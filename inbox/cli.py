@@ -7,7 +7,7 @@ import json
 
 HELP = "Show everything in flight: background work, results, cron, sessions, kanban"
 DESCRIPTION = (
-    "A read-only view of Hermes activity for the active profile: what needs your attention "
+    "A read-only view of Thor activity for the active profile: what needs your attention "
     "(stalled or dropped delegations, failed cron runs, orphaned background processes, blocked "
     "kanban tasks), what is in progress, finished delegation results not yet delivered, upcoming "
     "cron jobs and open chat surfaces. Nothing is changed."

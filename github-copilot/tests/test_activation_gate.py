@@ -1,4 +1,4 @@
-"""A GitHub token kept for other tools (GH_TOKEN / GITHUB_TOKEN) must not make Hermes call GitHub for a
+"""A GitHub token kept for other tools (GH_TOKEN / GITHUB_TOKEN) must not make Thor call GitHub for a
 home that never chose Copilot: no token exchange at api.github.com, no Copilot ``/models`` fetch.
 
 Driven through core's real entry points: ``provider_model_ids`` is what the model-cache refresh thread
@@ -51,7 +51,7 @@ def _touch_every_listing_path() -> tuple[list[str], dict]:
 
 def test_ambient_github_token_never_reaches_github(hermes_home, monkeypatch, github_calls):
     monkeypatch.setenv("GH_TOKEN", AMBIENT)
-    _write_config(hermes_home, "model:\n  provider: nous\n  default: Hermes-4-405B\n")
+    _write_config(hermes_home, "model:\n  provider: nous\n  default: Thor-4-405B\n")
 
     models, creds = _touch_every_listing_path()
 

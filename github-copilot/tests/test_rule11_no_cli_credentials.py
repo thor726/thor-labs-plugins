@@ -1,6 +1,6 @@
-"""Catalog rule 11 (credentials only through Hermes): the plugin never runs ``gh`` and never reads the gh
+"""Catalog rule 11 (credentials only through Thor): the plugin never runs ``gh`` and never reads the gh
 CLI's or the Copilot CLI's token files, even when all of them are present and hold valid tokens. A GitHub
-token reaches it only through Hermes: an env var (``.env`` / process env) or a ``hermes auth add`` row."""
+token reaches it only through Thor: an env var (``.env`` / process env) or a ``hermes auth add`` row."""
 
 from __future__ import annotations
 

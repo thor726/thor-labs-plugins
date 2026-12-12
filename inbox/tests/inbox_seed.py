@@ -1,4 +1,4 @@
-"""Shared seeding helpers: every store is created through Hermes' own code where one exists
+"""Shared seeding helpers: every store is created through Thor' own code where one exists
 (SessionDB for state.db, kanban_db.init_db for kanban.db), so the plugin's queries run against
 core's real schema, not a copy of it."""
 

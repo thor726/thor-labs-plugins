@@ -1,12 +1,12 @@
-<p align="center"><img src="../assets/telegram-business.jpg" alt="Telegram Business Mode, a Hermes Labs plugin" width="100%"></p>
+<p align="center"><img src="../assets/telegram-business.jpg" alt="Telegram Business Mode, a Thor Labs plugin" width="100%"></p>
 
 # hermes-telegram-business
 
-> Part of [Hermes Labs Plugins](../README.md): built by Nous Research, **not supported**. Formerly in [hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins) and before that [`NousResearch/hermes-telegram-business`](https://github.com/NousResearch/hermes-telegram-business) (archived); this directory carries its full history.
+> Part of [Thor Labs Plugins](../README.md): built by Thor Labs, **not supported**. Formerly in [hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins) and before that [`NousResearch/hermes-telegram-business`](https://github.com/NousResearch/hermes-telegram-business) (archived); this directory carries its full history.
 
-**Observe-with-approval Telegram Business Mode (secretary bot) for [Hermes Agent](https://github.com/NousResearch/hermes-agent).**
+**Observe-with-approval Telegram Business Mode (secretary bot) for [Thor Agent](https://github.com/NousResearch/hermes-agent).**
 
-Connect your Telegram Business account to your Hermes bot and it becomes your secretary: every incoming customer message gets an LLM-drafted reply delivered to **your** DM with inline buttons — **nothing reaches the customer until you tap Send.**
+Connect your Telegram Business account to your Thor bot and it becomes your secretary: every incoming customer message gets an LLM-drafted reply delivered to **your** DM with inline buttons — **nothing reaches the customer until you tap Send.**
 
 ```
 Customer → your Business account (via Business Mode)
@@ -36,10 +36,10 @@ Discard → dropped, the customer sees nothing
 
 ## Requirements
 
-- Hermes Agent with plugin Telegram-handler support (`ctx.register_telegram_handler`, hermes-agent PR #59159 / v0.18+)
+- Thor Agent with plugin Telegram-handler support (`ctx.register_telegram_handler`, hermes-agent PR #59159 / v0.18+)
 - A Telegram **Business** subscription on your personal account
-- Your Hermes Telegram bot with **Business Mode** toggled on in [@BotFather](https://t.me/BotFather)
-- python-telegram-bot ≥ 21.1 (already installed with the Hermes Telegram platform)
+- Your Thor Telegram bot with **Business Mode** toggled on in [@BotFather](https://t.me/BotFather)
+- python-telegram-bot ≥ 21.1 (already installed with the Thor Telegram platform)
 
 ## Install
 
@@ -77,11 +77,11 @@ plugins:
         Friendly, brief, always suggest a concrete next step.
 ```
 
-Drafting uses your active Hermes model through the host-owned plugin LLM surface (`ctx.llm`) — no separate API key.
+Drafting uses your active Thor model through the host-owned plugin LLM surface (`ctx.llm`) — no separate API key.
 
 ## State
 
-Plugin-owned SQLite at `~/.hermes/telegram-business/state.db` (two tables: connections + drafts). Hermes' core state is never touched. Delete the file to reset.
+Plugin-owned SQLite at `~/.hermes/telegram-business/state.db` (two tables: connections + drafts). Thor' core state is never touched. Delete the file to reset.
 
 ## v1 limits
 

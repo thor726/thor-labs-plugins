@@ -2,16 +2,16 @@ name: wecom
 label: WeCom (Enterprise WeChat)
 kind: platform
 version: 2.0.1
-author: NousResearch
+author: Thor Labs
 homepage: https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom
 description: >
-  WeCom / Enterprise WeChat gateway adapter for Hermes Agent (Hermes Labs
-  plugin: built by Nous Research, not supported). Registers two
+  WeCom / Enterprise WeChat gateway adapter for Thor Agent (Thor Labs
+  plugin: built by Thor Labs, not supported). Registers two
   platforms: ``wecom`` (AI Bot over the WeCom WebSocket gateway, with native
   streaming replies, media and a QR-scan setup) and ``wecom_callback``
   (self-built apps over an HTTP callback endpoint with AES message crypto).
-  Relays messages between WeCom chats and the Hermes agent; cron
-  deliver=wecom goes to WECOM_HOME_CHANNEL. Formerly built into Hermes core.
+  Relays messages between WeCom chats and the Thor agent; cron
+  deliver=wecom goes to WECOM_HOME_CHANNEL. Formerly built into Thor core.
 requires_hermes: ">=0.23.2"
 requires_env:
   - name: WECOM_BOT_ID

@@ -1,6 +1,6 @@
 """A sandbox that your dispatch program provides.
 
-Hermes runs the program once per job, as ``<program> <operation> <sandbox-id> [argv...]``:
+Thor runs the program once per job, as ``<program> <operation> <sandbox-id> [argv...]``:
 
 * ``spawn``  create the sandbox, or resume it when one with that id exists. Must be idempotent.
 * ``exec``   run ``argv`` inside the sandbox with stdin/stdout/stderr connected; exit with its status.
@@ -38,8 +38,8 @@ _STDERR_TAIL = 600
 
 
 def resolve_image(task_image: Optional[str], configured: Optional[str]) -> str:
-    """The per-task image Hermes passes (batch runs), else the plugin's ``image`` setting, else
-    Hermes' default sandbox image. The program decides what an image means on its platform."""
+    """The per-task image Thor passes (batch runs), else the plugin's ``image`` setting, else
+    Thor' default sandbox image. The program decides what an image means on its platform."""
     for value in (task_image, configured):
         if isinstance(value, str) and value.strip():
             return value.strip()

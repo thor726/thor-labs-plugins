@@ -1,7 +1,7 @@
 """Copilot endpoint identity, owned by the copilot plugin's profile hooks.
 
 The ``x-initiator: user`` header (issue #3040) goes only to api.githubcopilot.com and GitHub Models
-(the copilot profile's ``request_headers``), the hosts Hermes core matched before Copilot left it, and
+(the copilot profile's ``request_headers``), the hosts Thor core matched before Copilot left it, and
 host-based routing must match URL *hostnames*, never substrings (``providers.profile_for_host``): a
 proxy path or a lookalike domain that merely contains a Copilot host is not Copilot.
 """
@@ -61,7 +61,7 @@ class TestTurnAttribution:
     """Through core's endpoint routing (``agent.provider_route_hooks.route_answer``, what the turn loop
     asks per API call). On api.githubcopilot.com the first call of a user turn says ``user`` and
     follow-ups send nothing extra, so the client's default ``x-initiator: agent`` stands. On the plan
-    hosts no call says ``user``, by design (as in Hermes core); see README § Premium requests."""
+    hosts no call says ``user``, by design (as in Thor core); see README § Premium requests."""
 
     @staticmethod
     def _headers(provider, url, *, user_initiated):
@@ -117,7 +117,7 @@ class TestCallerAttribution:
 ])
 def test_x_initiator_on_the_wire_of_a_user_turn(url, initiator):
     """What a real ``AIAgent.chat`` turn sends: ``user`` on api.githubcopilot.com, the client default
-    ``agent`` on a plan host, by design (as in Hermes core); see README § Premium requests."""
+    ``agent`` on a plan host, by design (as in Thor core); see README § Premium requests."""
     from conftest import offline_chat_turn
 
     requests = offline_chat_turn(url, model="gpt-4.1")

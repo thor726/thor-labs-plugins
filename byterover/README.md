@@ -1,10 +1,10 @@
-<p align="center"><img src="../assets/byterover.jpg" alt="ByteRover, a Hermes Labs plugin" width="100%"></p>
+<p align="center"><img src="../assets/byterover.jpg" alt="ByteRover, a Thor Labs plugin" width="100%"></p>
 
 # ByteRover Memory Provider
 
-> **Labs plugin: works, but unsupported.** ByteRover is now a Hermes Labs plugin: built by Nous Research, not supported, and likely not maintained going forward. Fixes from the community are welcome. See [what "labs" means](../README.md#what-labs-means).
+> **Labs plugin: works, but unsupported.** ByteRover is now a Thor Labs plugin: built by Thor Labs, not supported, and likely not maintained going forward. Fixes from the community are welcome. See [what "labs" means](../README.md#what-labs-means).
 
-Part of [Hermes Labs Plugins](../README.md): built by Nous Research, **not supported**. Formerly built into
+Part of [Thor Labs Plugins](../README.md): built by Thor Labs, **not supported**. Formerly built into
 [hermes-agent](https://github.com/NousResearch/hermes-agent) core (`plugins/memory/byterover`); this directory carries its full history.
 Profiles that had `memory.provider: byterover` get this plugin installed automatically by `hermes update` or the next agent start.
 

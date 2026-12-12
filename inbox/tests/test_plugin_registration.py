@@ -1,4 +1,4 @@
-"""Plugin wiring through Hermes' real discovery path against a temp HERMES_HOME: ``hermes inbox``
+"""Plugin wiring through Thor' real discovery path against a temp HERMES_HOME: ``hermes inbox``
 exists only when the plugin is enabled, and the registered command runs end to end."""
 
 from __future__ import annotations

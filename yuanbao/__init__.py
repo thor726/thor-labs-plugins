@@ -1,4 +1,4 @@
-"""yuanbao — Tencent Yuanbao (腾讯元宝) gateway platform + yb_* tools for Hermes Agent (Hermes Labs plugin).
+"""yuanbao — Tencent Yuanbao (腾讯元宝) gateway platform + yb_* tools for Thor Agent (Thor Labs plugin).
 
 Formerly built into hermes-agent core (``plugins/platforms/yuanbao`` and ``tools/yuanbao_tools.py``).
 Everything a migrated install relies on is unchanged: platform name ``yuanbao``, toolset ``yuanbao``,

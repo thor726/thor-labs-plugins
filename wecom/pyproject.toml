@@ -1,10 +1,10 @@
 [project]
 name = "hermes-wecom"
 version = "2.0.1"
-description = "WeCom (Enterprise WeChat) gateway platform for Hermes Agent: AI Bot and callback-app modes (Hermes Labs plugin, unsupported)"
+description = "WeCom (Enterprise WeChat) gateway platform for Thor Agent: AI Bot and callback-app modes (Thor Labs plugin, unsupported)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 dependencies = [
   # WebSocket transport (AI Bot) and the callback HTTP server.

@@ -1,14 +1,14 @@
-<p align="center"><img src="../assets/dingtalk.jpg" alt="DingTalk, a Hermes Labs plugin" width="100%"></p>
+<p align="center"><img src="../assets/dingtalk.jpg" alt="DingTalk, a Thor Labs plugin" width="100%"></p>
 
 # DingTalk
 
-> **Labs plugin: works, but unsupported.** DingTalk is now a Hermes Labs plugin: built by Nous Research, not supported, and likely not maintained going forward. Fixes from the community are welcome. See [what "labs" means](../README.md#what-labs-means).
+> **Labs plugin: works, but unsupported.** DingTalk is now a Thor Labs plugin: built by Thor Labs, not supported, and likely not maintained going forward. Fixes from the community are welcome. See [what "labs" means](../README.md#what-labs-means).
 
-Part of [Hermes Labs Plugins](../README.md): built by Nous Research, **not supported**. Formerly built into
+Part of [Thor Labs Plugins](../README.md): built by Thor Labs, **not supported**. Formerly built into
 [hermes-agent](https://github.com/NousResearch/hermes-agent) core (`plugins/platforms/dingtalk` and
 `hermes_cli/dingtalk_auth.py`); this directory carries their full history.
 
-Connect Hermes to [DingTalk](https://www.dingtalk.com/) (钉钉) as a chatbot, in direct messages and group
+Connect Thor to [DingTalk](https://www.dingtalk.com/) (钉钉) as a chatbot, in direct messages and group
 chats. The adapter uses DingTalk's Stream Mode, a long-lived WebSocket opened from your machine (no public
 URL or webhook server), and replies with markdown through each message's session webhook, or with AI Cards.
 
@@ -25,17 +25,17 @@ The plugin brings its own dependencies (`dingtalk-stream`, `alibabacloud-dingtal
 `websockets` version `dingtalk-stream` needs). If the gateway reports `dingtalk-stream not installed` or a
 websocket incompatibility, reinstall the plugin (`hermes plugins update dingtalk`).
 
-Needs a Hermes release in which DingTalk has left core. On an older Hermes the plugin stays inactive and
-logs one line (`the plugin stays inactive until core drops it`): that Hermes still ships its own DingTalk
+Needs a Thor release in which DingTalk has left core. On an older Thor the plugin stays inactive and
+logs one line (`the plugin stays inactive until core drops it`): that Thor still ships its own DingTalk
 support, which keeps working. The check is whether core's `plugins/platforms/dingtalk/` is present, not
 whether the built-in is enabled.
 
-## How Hermes behaves
+## How Thor behaves
 
 | Context | Behavior |
 |---|---|
-| **DMs (1:1 chat)** | Hermes answers every message; each DM has its own session. |
-| **Group chats** | With `require_mention: true`, Hermes answers only when @mentioned (or a `mention_patterns` regex matches, or the chat is in `free_response_chats`). |
+| **DMs (1:1 chat)** | Thor answers every message; each DM has its own session. |
+| **Group chats** | With `require_mention: true`, Thor answers only when @mentioned (or a `mention_patterns` regex matches, or the chat is in `free_response_chats`). |
 | **Shared groups** | By default each user gets their own session inside the group (`group_sessions_per_user: true` in `config.yaml`). |
 
 ## Setup
@@ -168,7 +168,7 @@ display:
 - Talks to DingTalk's endpoints only: the Stream Mode gateway, the session/robot webhooks
   (`*.dingtalk.com`), the DingTalk OpenAPI (AI Cards, emoji reactions, media download) and, during QR setup,
   the device-flow registration API (`https://oapi.dingtalk.com/app/registration/*`).
-- Received media is cached in the profile's Hermes media cache; QR setup writes the credentials to the
+- Received media is cached in the profile's Thor media cache; QR setup writes the credentials to the
   profile's `.env`.
 - No telemetry of its own.
 

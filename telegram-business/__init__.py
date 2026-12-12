@@ -1,11 +1,11 @@
 """hermes-telegram-business — observe-with-approval Telegram Business Mode.
 
-Turns a Hermes Telegram bot into a secretary for a Telegram Business
+Turns a Thor Telegram bot into a secretary for a Telegram Business
 account: customers message the owner, the plugin drafts a reply via the
 host LLM, and the OWNER approves every message before it goes out via
 [✓ Send] [✎ Edit] [✕ Discard] inline buttons. There is no auto-send.
 
-Wiring (all through the public Hermes plugin surface — zero core edits):
+Wiring (all through the public Thor plugin surface — zero core edits):
 
 * ``ctx.register_telegram_handler`` — PTB handlers for BusinessConnection
   updates, business_message / edited_business_message updates, a
@@ -14,7 +14,7 @@ Wiring (all through the public Hermes plugin surface — zero core edits):
 * ``ctx.llm`` — host-owned drafting (user's active model + auth).
 * Plugin-owned SQLite state at ``<HERMES_HOME>/telegram-business/state.db``.
 
-Requires Hermes Agent with ``register_telegram_handler`` support
+Requires Thor Agent with ``register_telegram_handler`` support
 (hermes-agent PR #59159) and python-telegram-bot >= 21.1 (ships with the
 Telegram platform plugin).
 """
@@ -27,7 +27,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-try:  # Normal package import (Hermes plugin loader, tests via conftest alias)
+try:  # Normal package import (Thor plugin loader, tests via conftest alias)
     from .manager import BusinessModeManager, CALLBACK_PREFIX
     from .state import BusinessStateDB
 except ImportError:  # pragma: no cover - loaded as a bare module (no package)
@@ -69,7 +69,7 @@ def _hermes_home() -> Path:
     """
     try:
         from hermes_constants import get_hermes_home
-    except ImportError:  # pragma: no cover - core is always importable in Hermes
+    except ImportError:  # pragma: no cover - core is always importable in Thor
         pass
     else:
         return get_hermes_home()
@@ -93,7 +93,7 @@ def _plugin_config(ctx: Any) -> dict:
               owner_persona: "..."
     """
     try:
-        # Core ships hermes_yaml (ruamel-based) and every plugin runs inside Hermes with
+        # Core ships hermes_yaml (ruamel-based) and every plugin runs inside Thor with
         # core importable; PyYAML is only the fallback for a bare pytest checkout. A bare
         # ``import yaml`` used to fail on any install without PyYAML, and the broad except
         # below then turned every configured value into its default silently.

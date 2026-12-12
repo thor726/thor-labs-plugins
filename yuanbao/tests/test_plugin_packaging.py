@@ -196,7 +196,7 @@ def test_inert_when_core_still_ships_yuanbao(monkeypatch, caplog):
         register_mod.register(ctx)
     assert ctx.kwargs is None and ctx.tools == [] and ctx.skills == []
     assert [r.getMessage() for r in caplog.records if "stays inactive" in r.getMessage()] == [
-        "yuanbao: this Hermes core still ships Yuanbao built in; the plugin stays inactive until core drops it"]
+        "yuanbao: this Thor core still ships Yuanbao built in; the plugin stays inactive until core drops it"]
 
 
 @pytest.mark.parametrize("rel", ["plugins/platforms/yuanbao/__init__.py", "tools/yuanbao_tools.py"])

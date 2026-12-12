@@ -1,7 +1,7 @@
 """Test bootstrap: import the plugin directory as the package ``byterover_plugin``.
 
-The Hermes plugin loader imports a memory provider directory as a package so the relative layout
-resolves; tests mirror that under a stable alias. Hermes core (``agent``, ``tools``, ``hermes_cli``)
+The Thor plugin loader imports a memory provider directory as a package so the relative layout
+resolves; tests mirror that under a stable alias. Thor core (``agent``, ``tools``, ``hermes_cli``)
 must be importable — run with a hermes-agent checkout on ``PYTHONPATH`` (``HERMES_AGENT_REPO`` is
 also honoured). Core no longer bundles ByteRover, so nothing here depends on ``plugins.memory.byterover``.
 """

@@ -14,7 +14,7 @@ PICKER_FIELDS = dict(
     catalog_aliases=True,
     # The Copilot catalog serves OpenAI, Anthropic, Google and xAI models.
     aggregator=True,
-    # models.dev lists GitHub Copilot under GITHUB_TOKEN only; Hermes also reads these two.
+    # models.dev lists GitHub Copilot under GITHUB_TOKEN only; Thor also reads these two.
     provider_overlay={"extra_env_vars": ("COPILOT_GITHUB_TOKEN", "GH_TOKEN")},
     overlay_aliases=("github",),
 )

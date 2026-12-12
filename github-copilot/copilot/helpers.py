@@ -1,6 +1,6 @@
-"""Small self-contained helpers vendored from Hermes core, so the plugin depends only on documented plugin
+"""Small self-contained helpers vendored from Thor core, so the plugin depends only on documented plugin
 surfaces (catalog rule 9). Each keeps the behaviour of the core function it copies (named per section);
-none of them is part of any Hermes API.
+none of them is part of any Thor API.
 """
 
 from __future__ import annotations

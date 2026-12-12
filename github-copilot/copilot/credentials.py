@@ -1,10 +1,10 @@
 """GitHub Copilot credentials: token resolution (COPILOT_GITHUB_TOKEN, GH_TOKEN, GITHUB_TOKEN, the order
-the Copilot CLI uses, read through Hermes' secret scope), device-code login, the GitHub→Copilot token
+the Copilot CLI uses, read through Thor' secret scope), device-code login, the GitHub→Copilot token
 exchange, and :class:`CopilotCredentialsMixin`, which fills core's generic ``ProviderProfile`` credential
 seams.
 
-Catalog rule 11 (credentials only through Hermes): this plugin never runs ``gh auth token`` and never
-reads the gh CLI's or the Copilot CLI's token files. A GitHub token reaches it only through Hermes:
+Catalog rule 11 (credentials only through Thor): this plugin never runs ``gh auth token`` and never
+reads the gh CLI's or the Copilot CLI's token files. A GitHub token reaches it only through Thor:
 the env vars above (``.env`` or the process environment) or a ``hermes auth add copilot`` pool row."""
 
 from __future__ import annotations
@@ -655,7 +655,7 @@ _STALE_CREDENTIAL_MARKERS = (
 _GITHUB_MODELS_FREE_TIER_HOST = "models.inference.ai.azure.com"
 _GITHUB_MODELS_HINT = (
     "   💡 GitHub Models free tier (models.inference.ai.azure.com) caps every",
-    "      request at ~8K tokens. Hermes' system prompt + tool schemas baseline",
+    "      request at ~8K tokens. Thor' system prompt + tool schemas baseline",
     "      exceeds that floor, so this endpoint cannot run an agentic loop.",
     "      Use the `copilot` provider with a Copilot subscription token (`hermes",
     "      setup` → GitHub Copilot), or pick any other provider.",
@@ -891,7 +891,7 @@ class CopilotCredentialsMixin:
 
     def missing_credentials_hint(self) -> str:
         """Appended to core's "No usable credentials found" message: since the rule-11 cut a
-        `gh auth login` alone no longer signs Hermes in, so name the plugin's own login. The env vars
+        `gh auth login` alone no longer signs Thor in, so name the plugin's own login. The env vars
         stay out: core's runtime message already lists them right before this hint."""
         return "Run `hermes auth add copilot` to sign in."
 

@@ -1,20 +1,20 @@
-<p align="center"><img src="../assets/dispatch.jpg" alt="Dispatch, a Hermes Labs plugin" width="100%"></p>
+<p align="center"><img src="../assets/dispatch.jpg" alt="Dispatch, a Thor Labs plugin" width="100%"></p>
 
-# Dispatch for Hermes Agent
+# Dispatch for Thor Agent
 
-> **Labs plugin: works, but unsupported.** Nous Research built it and does not maintain it. See
+> **Labs plugin: works, but unsupported.** Thor Labs built it and does not maintain it. See
 > [what "labs" means](../README.md#what-labs-means).
 
-Part of [Hermes Labs Plugins](../README.md): built by Nous Research, **not supported**.
+Part of [Thor Labs Plugins](../README.md): built by Thor Labs, **not supported**.
 
-Bring your own sandbox. A terminal backend for [Hermes Agent](https://github.com/NousResearch/hermes-agent)
-whose sandbox comes from a program **you** write. Hermes runs that program to spawn, exec in, pause and
+Bring your own sandbox. A terminal backend for [Thor Agent](https://github.com/NousResearch/hermes-agent)
+whose sandbox comes from a program **you** write. Thor runs that program to spawn, exec in, pause and
 delete one sandbox per session. Docker, Kubernetes, Apple containers, E2B, Modal, Firecracker, a pool of VMs:
-if you can script "start it, run this in it, stop it", it is a Hermes backend, with no Hermes code.
+if you can script "start it, run this in it, stop it", it is a Thor backend, with no Thor code.
 
 - **One contract, any platform.** Four operations, passed as arguments. The two examples in
   [`examples/`](examples/) are a complete Docker backend in 30 lines and a Kubernetes one in 45.
-- **Pause, don't destroy.** When a session goes idle, Hermes pauses its sandbox. The next command resumes the
+- **Pause, don't destroy.** When a session goes idle, Thor pauses its sandbox. The next command resumes the
   same one, files intact. Throwaway sessions (`terminal.container_persistent: false`) and explicit teardowns
   delete it instead.
 - **Your skills come along.** Skills, registered credential files and the cache sync into `~/.hermes` inside
@@ -31,7 +31,7 @@ hermes plugins enable dispatch
 
 ## Use it
 
-Write a dispatch program (or copy one from [`examples/`](examples/)), make it executable, and point Hermes at it:
+Write a dispatch program (or copy one from [`examples/`](examples/)), make it executable, and point Thor at it:
 
 ```bash
 cp ~/.hermes/plugins/dispatch/examples/docker.sh ~/.hermes/dispatch.sh
@@ -43,7 +43,7 @@ hermes doctor   # shows "Dispatch program (...)" with a check mark when it can s
 | Setting (`plugins.entries.dispatch.settings.*`) | Default | What it does |
 |---|---|---|
 | `program` | | Path or command line of your program. |
-| `image` | Hermes' sandbox image | Passed as `HERMES_SANDBOX_IMAGE`; what it means is up to your program. |
+| `image` | Thor' sandbox image | Passed as `HERMES_SANDBOX_IMAGE`; what it means is up to your program. |
 | `disposable` | `false` | Skip dangerous-command approval prompts, as Docker does. Turn it on only when your program never runs commands on this machine. |
 | `sync_files` | `true` | Sync skills, credential files and the cache into the sandbox (needs `tar` in it). |
 | `spawn_timeout` | `300` | Seconds a `spawn` may take (image pulls, cold starts). |
@@ -52,7 +52,7 @@ hermes doctor   # shows "Dispatch program (...)" with a check mark when it can s
 
 ## The dispatch contract
 
-Hermes runs your program as `<program> <operation> <sandbox-id> [argv...]`:
+Thor runs your program as `<program> <operation> <sandbox-id> [argv...]`:
 
 | Operation | When | Your program must |
 |---|---|---|
@@ -66,7 +66,7 @@ A non-zero exit from `spawn`, `pause` or `delete` is reported with your program'
 | Variable | Value |
 |---|---|
 | `HERMES_SANDBOX_OPERATION`, `HERMES_SANDBOX_ID` | Same as the arguments. |
-| `HERMES_SANDBOX_IMAGE` | The `image` setting, a per-task image from batch runs, or Hermes' default sandbox image. |
+| `HERMES_SANDBOX_IMAGE` | The `image` setting, a per-task image from batch runs, or Thor' default sandbox image. |
 | `HERMES_SANDBOX_PERSISTENT` | `1` when a pause should keep the sandbox for a later resume. |
 | `HERMES_SANDBOX_CPU`, `HERMES_SANDBOX_MEMORY_MB`, `HERMES_SANDBOX_DISK_MB` | From `terminal.container_*`; `0` means no limit. |
 | `HERMES_SANDBOX_ENV` (exec only) | Space-separated names of skill and `terminal.env_passthrough` variables. Their values are in your program's environment; forward each by name (`docker exec -e NAME`) so secrets never appear on a command line. |
@@ -78,7 +78,7 @@ resuming lands in the same sandbox. Garbage-collecting sandboxes of sessions you
 ## Safety
 
 The plugin cannot know what your program does with a command: it might run it in a fresh VM, or on this
-machine. So Hermes keeps its dangerous-command approval prompts on, as for the SSH backend, until you set
+machine. So Thor keeps its dangerous-command approval prompts on, as for the SSH backend, until you set
 `disposable: true`.
 
 ## Development

@@ -1,4 +1,4 @@
-"""dingtalk — DingTalk (钉钉) gateway platform for Hermes Agent (Hermes Labs plugin).
+"""dingtalk — DingTalk (钉钉) gateway platform for Thor Agent (Thor Labs plugin).
 
 Formerly built into hermes-agent core (``plugins/platforms/dingtalk`` and ``hermes_cli/dingtalk_auth.py``).
 Everything a migrated install relies on is unchanged: platform name ``dingtalk``, the ``DINGTALK_*`` env

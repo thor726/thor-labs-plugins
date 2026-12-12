@@ -1,13 +1,13 @@
 [project]
 name = "hermes-retaindb"
 version = "2.0.1"
-description = "RetainDB memory provider for Hermes Agent (Hermes Labs plugin, unsupported)"
+description = "RetainDB memory provider for Thor Agent (Thor Labs plugin, unsupported)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 dependencies = [
-  # The provider's HTTP client. Hermes core ships requests too; the bound keeps an install resolvable against it.
+  # The provider's HTTP client. Thor core ships requests too; the bound keeps an install resolvable against it.
   "requests>=2.31,<3",
 ]
 

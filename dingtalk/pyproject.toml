@@ -1,13 +1,13 @@
 [project]
 name = "hermes-dingtalk"
 version = "2.0.1"
-description = "DingTalk gateway platform for Hermes Agent (Hermes Labs plugin, unsupported)"
+description = "DingTalk gateway platform for Thor Agent (Thor Labs plugin, unsupported)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 dependencies = [
-  # Same pins Hermes core's former ``dingtalk`` extra carried.
+  # Same pins Thor core's former ``dingtalk`` extra carried.
   "dingtalk-stream==0.24.3",
   "alibabacloud-dingtalk==2.2.65",
   "qrcode==7.4.2",
